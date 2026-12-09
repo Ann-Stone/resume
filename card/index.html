@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone｜AI Application Engineer — 名片</title>
+<meta name="description" content="Stone — AI Application Engineer。AI 工作流程自動化、Vue / TypeScript 前端、Electron 桌面應用。">
+<meta property="og:title" content="Stone｜AI Application Engineer">
+<meta property="og:description" content="AI 工作流程自動化・前端開發・Electron 桌面應用">
+<meta property="og:url" content="https://ann-stone.github.io/resume/card/">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#1a1c2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Cubic 11';src:url('../fonts/Cubic_11.woff2') format('woff2');font-display:swap}
+:root{
+  --bg:#1a1c2c;--bg-deep:#12131f;--win:#24283f;--win-dark:#1d2033;
+  --line:#f4f0e8;--ink:#f4f0e8;--dim:#9aa0c0;--gold:#ffd23f;
+  --hp:#38b764;--mp:#41a6f6;--pink:#ff6b97;--shadow:rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Cubic 11','Press Start 2P',monospace;font-size:18px;line-height:1.7;
+  overflow-wrap:anywhere;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:99;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px);opacity:.5}
+a{color:var(--mp);text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.px{font-family:'Press Start 2P',monospace}
+
+.wrap{max-width:560px;margin:0 auto;padding:40px 16px 48px}
+
+.win{
+  position:relative;background:var(--win);
+  border:4px solid var(--line);
+  box-shadow:0 0 0 4px var(--bg-deep),8px 10px 0 var(--shadow);
+  padding:22px 20px;margin-bottom:36px;
+}
+.win-title{
+  display:inline-block;position:relative;top:-38px;margin-bottom:-28px;
+  background:var(--bg-deep);border:4px solid var(--line);
+  padding:2px 12px;color:var(--gold);font-size:18px;letter-spacing:2px;
+}
+.win-title .en{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--dim);margin-left:8px}
+
+/* 名片主體 */
+.id{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.sprite{background:var(--win-dark);border:4px solid var(--line);padding:8px;box-shadow:5px 5px 0 var(--shadow)}
+.sprite img{display:block;width:112px;height:112px;border-radius:50%;object-fit:cover}
+h1{font-family:'Press Start 2P',monospace;font-size:clamp(16px,5vw,22px);letter-spacing:1px;text-shadow:3px 3px 0 var(--shadow);line-height:1.5}
+.cn{color:var(--dim);font-size:16px}
+.job{color:var(--gold);font-size:18px;line-height:1.5;margin-top:4px}
+.tagline{margin-top:16px;color:var(--ink);font-size:17px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;
+  font-family:inherit;font-size:17px;line-height:1.3;
+  background:var(--gold);color:var(--bg-deep);
+  border:4px solid var(--line);box-shadow:4px 4px 0 var(--shadow);
+  padding:10px 8px;cursor:pointer;min-height:52px;
+}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.btn.alt{background:var(--win-dark);color:var(--ink)}
+.btn.wide{grid-column:1 / -1}
+
+/* 技能 */
+.skill{padding:4px 0 18px;border-bottom:3px dashed rgba(244,240,232,.25);margin-bottom:16px}
+.skill:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.skill .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.skill b{font-size:19px;color:var(--ink)}
+.rank{font-family:'Press Start 2P',monospace;font-size:9px;color:var(--gold);flex:none}
+.skill p{color:var(--dim);font-size:16px;line-height:1.6;margin:6px 0 8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:14px;line-height:1.5;background:var(--win-dark);border:2px solid var(--dim);padding:0 7px}
+
+/* 案例 */
+.quest{list-style:none}
+.quest li{position:relative;padding-left:22px;margin-bottom:10px;font-size:16px;line-height:1.6}
+.quest li::before{content:'◆';position:absolute;left:0;top:2px;color:var(--pink);font-size:12px}
+.quest li b{color:var(--gold);font-weight:normal}
+
+/* QR */
+.qr-panel{text-align:center}
+.qr-panel svg{width:min(240px,70vw);height:auto;border:4px solid var(--line);box-shadow:5px 5px 0 var(--shadow);background:#fff}
+.qr-panel p{color:var(--dim);font-size:14px;margin-top:10px}
+[hidden]{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:100;
+  background:var(--bg-deep);border:4px solid var(--gold);color:var(--gold);padding:6px 14px;font-size:16px}
+
+footer{text-align:center;color:var(--dim);font-size:14px;padding-bottom:8px}
+footer .press{font-family:'Press Start 2P',monospace;font-size:10px;color:var(--gold);display:block;margin-bottom:10px;animation:blink 1.4s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+@media (max-width:380px){
+  .id{grid-template-columns:1fr}
+  .sprite{justify-self:start}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="win" aria-labelledby="name">
+    <div class="win-title">名片<span class="en">PLAYER CARD</span></div>
+    <div class="id">
+      <div class="sprite"><img src="stone.webp" alt="Stone 的照片" width="112" height="112"></div>
+      <div>
+        <h1 id="name">STONE</h1>
+        <div class="cn">石小球</div>
+        <div class="job">AI Application Engineer<br>Web・Electron・Workflow Automation</div>
+      </div>
+    </div>
+    <p class="tagline">把重複的人工流程，變成會自己跑的 AI 工作流程。15 年軟體開發經驗，從企業系統、前端架構到 AI 應用。</p>
+    <div class="actions">
+      <a class="btn" href="https://www.linkedin.com/in/ann-stone/" target="_blank" rel="noopener">in LinkedIn</a>
+      <a class="btn alt" href="stone.vcf" download="Stone.vcf">＋ 加入聯絡人</a>
+      <button class="btn alt" type="button" id="share">⇪ 分享名片</button>
+      <button class="btn alt" type="button" id="qr-toggle" aria-expanded="false" aria-controls="qr">▦ QR Code</button>
+      <a class="btn alt wide" href="../">▶ 查看完整履歷</a>
+    </div>
+  </section>
+
+  <section class="win qr-panel" id="qr" hidden>
+    <div class="win-title">掃我<span class="en">SCAN ME</span></div>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 31 31" shape-rendering="crispEdges" role="img" aria-label="名片網址 QR Code"><path fill="#ffffff" d="M0 0h31v31H0z"/><path stroke="#12131f" d="M1 1.5h7m3 0h2m2 0h2m3 0h1m2 0h7M1 2.5h1m5 0h1m1 0h2m3 0h1m1 0h5m2 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m2 0h2m4 0h2m3 0h1m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m2 0h3m2 0h2m2 0h1m3 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h2m1 0h2m2 0h1m2 0h2m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m2 0h1m5 0h2m2 0h1m2 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M10 8.5h5m2 0h2m1 0h2M1 9.5h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h4m5 0h1m2 0h1M5 10.5h2m1 0h1m2 0h4m6 0h1m1 0h1m2 0h1m2 0h1M1 11.5h1m1 0h3m1 0h4m1 0h1m5 0h1m4 0h3m1 0h3M1 12.5h3m2 0h1m1 0h3m2 0h2m1 0h3m1 0h1m2 0h1m1 0h1m2 0h1M5 13.5h3m5 0h3m1 0h2m1 0h4m2 0h1m1 0h2M1 14.5h3m5 0h1m7 0h1m3 0h1m1 0h2m1 0h1m2 0h1M1 15.5h1m1 0h1m2 0h2m3 0h1m2 0h1m4 0h1m2 0h2m2 0h1m1 0h2M2 16.5h2m1 0h1m4 0h2m2 0h6m1 0h2m2 0h2m1 0h1M3 17.5h5m1 0h1m2 0h2m1 0h4m2 0h3m2 0h1m1 0h2M3 18.5h1m2 0h1m2 0h1m2 0h2m3 0h1m3 0h3m2 0h2m1 0h1M1 19.5h1m2 0h1m1 0h2m2 0h1m2 0h2m3 0h1m2 0h2m5 0h2M2 20.5h2m1 0h1m3 0h1m2 0h2m2 0h4m1 0h1m1 0h1m1 0h2m1 0h1M1 21.5h1m1 0h2m1 0h3m2 0h1m6 0h8M9 22.5h1m1 0h2m1 0h1m2 0h1m2 0h2m3 0h1m1 0h3M1 23.5h7m2 0h1m4 0h1m2 0h1m1 0h2m1 0h1m1 0h2m1 0h2M1 24.5h1m5 0h1m2 0h3m1 0h2m2 0h4m3 0h2m1 0h1M1 25.5h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h1m2 0h1m2 0h5M1 26.5h1m1 0h3m1 0h1m3 0h1m2 0h2m1 0h3m4 0h2m1 0h3M1 27.5h1m1 0h3m1 0h1m1 0h6m3 0h4m2 0h3m2 0h1M1 28.5h1m5 0h1m2 0h1m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m4 0h1M1 29.5h7m1 0h1m2 0h1m4 0h2m1 0h2m3 0h1m2 0h2"/></svg>
+    <p>ann-stone.github.io/resume/card</p>
+  </section>
+
+  <section class="win" aria-label="技能">
+    <div class="win-title">技能<span class="en">SKILLS</span></div>
+    <div class="skill">
+      <div class="head"><b>AI 與自動化</b><span class="rank">★ 精通</span></div>
+      <p>設計 AI 驅動的工作流程，自動化中小企業業務流程，整合大型語言模型，開發 AI 導師系統與會計自動化。</p>
+      <div class="tags"><span class="tag">AI Agents</span><span class="tag">Agentic Workflows</span><span class="tag">AI Workflow Automation</span><span class="tag">LLM Integration</span><span class="tag">Knowledge Base</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="skill">
+      <div class="head"><b>前端開發</b><span class="rank">★ 精通</span></div>
+      <p>開發多站式遊戲互動頁面，設計前端架構，實作高互動體驗與響應式設計。</p>
+      <div class="tags"><span class="tag">Vue.js</span><span class="tag">TypeScript</span><span class="tag">Vue 3</span><span class="tag">Nuxt 4</span><span class="tag">Vue 2</span><span class="tag">Pug</span></div>
+    </div>
+    <div class="skill">
+      <div class="head"><b>桌面應用開發</b><span class="rank">★ 精通</span></div>
+      <p>設計 Electron 桌面應用架構，實作即時通訊功能與跨平台穩定性優化。</p>
+      <div class="tags"><span class="tag">Electron</span><span class="tag">IPC 通訊</span><span class="tag">跨平台優化</span></div>
+    </div>
+  </section>
+
+  <section class="win" aria-label="近期任務">
+    <div class="win-title">近期任務<span class="en">QUESTS</span></div>
+    <ul class="quest">
+      <li><b>茶籽堂</b>：進行內部跨部門工作流程梳理與自動化開發，並測試 AI 開發團隊在維運工作上的成效。</li>
+      <li><b>會計師營所稅自動化</b>：Telegram Bot 串起報表下載、底稿產製與規則檢核，多份文件的人工作業變成單一入口。</li>
+      <li><b>房仲 LINE AI 業務平台</b>：業績追蹤、行程提醒、AI 晨報與員工培訓題庫，全部整合在 LINE 裡。</li>
+      <li><b>RAG AI 客服</b>：以企業 SOP 與房源資料回答租客問題，沒把握的答案轉交真人審核。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <span class="press">▶ PRESS START — LET'S WORK TOGETHER</span>
+    © <span id="yr"></span> Stone
+  </footer>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var URL_CARD = 'https://ann-stone.github.io/resume/card/';
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(function(){ t.hidden = true; }, 2000);
+}
+
+document.getElementById('share').addEventListener('click', function(){
+  if (navigator.share) {
+    navigator.share({ title: 'Stone｜AI Application Engineer', url: URL_CARD }).catch(function(e){ if (!e || e.name !== 'AbortError') copyLink(); });
+  } else {
+    copyLink();
+  }
+});
+function copyLink(){
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(URL_CARD).then(function(){ toast('已複製名片連結'); }, function(){ toast(URL_CARD); });
+  } else {
+    toast(URL_CARD);
+  }
+}
+
+var qrBtn = document.getElementById('qr-toggle'), qr = document.getElementById('qr');
+qrBtn.addEventListener('click', function(){
+  var show = qr.hidden;
+  qr.hidden = !show;
+  qrBtn.setAttribute('aria-expanded', String(show));
+  qrBtn.textContent = show ? '▦ 收起 QR' : '▦ QR Code';
+  if (show) qr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>

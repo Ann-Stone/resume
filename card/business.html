@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone｜AI Application Engineer — 名片</title>
+<meta name="description" content="Stone — AI Application Engineer。AI 工作流程自動化、Vue / TypeScript 前端、Electron 桌面應用。">
+<meta property="og:title" content="Stone｜AI Application Engineer">
+<meta property="og:description" content="AI 工作流程自動化・前端開發・Electron 桌面應用">
+<meta property="og:url" content="https://ann-stone.github.io/resume/card/business.html">
+<meta property="og:type" content="profile">
+<meta name="theme-color" content="#1f3a5f">
+<style>
+:root{
+  --accent:#1f3a5f;--accent-2:#2f6fb3;--accent-soft:#e9f0f8;
+  --ink:#1d2733;--muted:#5b6673;--line:#e1e6ec;--bg:#f3f5f8;--card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;
+  font-size:16px;line-height:1.7;overflow-wrap:anywhere;
+}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.wrap{max-width:520px;margin:0 auto;padding:24px 16px 40px}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:16px}
+.cover{background:linear-gradient(135deg,var(--accent),var(--accent-2));height:96px}
+.profile{padding:0 24px 24px;margin-top:-52px}
+.avatar{
+  display:block;width:104px;height:104px;border-radius:50%;border:4px solid #fff;
+  background:var(--accent-soft);object-fit:cover;box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+h1{font-size:28px;line-height:1.3;margin-top:12px}
+.title{color:var(--accent-2);font-weight:600;margin-top:2px}
+.sub{color:var(--muted);font-size:14px}
+.tagline{margin-top:14px}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  min-height:48px;padding:10px 12px;border-radius:12px;
+  font:inherit;font-size:15px;font-weight:600;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--ink);
+}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.wide{grid-column:1 / -1}
+.btn:active{transform:scale(.98)}
+
+.section{padding:20px 24px}
+.section h2{font-size:13px;letter-spacing:.12em;color:var(--muted);font-weight:600;margin-bottom:12px}
+.skill+.skill{border-top:1px solid var(--line);margin-top:16px;padding-top:16px}
+.skill .head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.skill b{font-size:17px}
+.level{font-size:12px;color:var(--accent-2);background:var(--accent-soft);border-radius:999px;padding:1px 10px;flex:none}
+.skill p{color:var(--muted);font-size:15px;margin:6px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;line-height:1.5;border:1px solid var(--line);border-radius:6px;padding:2px 8px;background:#fafbfc}
+
+.cases{list-style:none}
+.cases li{padding-left:14px;border-left:3px solid var(--accent-soft);margin-bottom:12px;font-size:15px}
+.cases li b{display:block;color:var(--ink)}
+.cases li span{color:var(--muted)}
+
+.qr-panel{text-align:center;padding:24px}
+.qr-panel svg{width:min(220px,64vw);height:auto;border-radius:8px}
+.qr-panel p{color:var(--muted);font-size:13px;margin-top:8px}
+[hidden]{display:none!important}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;
+  background:var(--ink);color:#fff;border-radius:999px;padding:8px 16px;font-size:14px}
+footer{text-align:center;color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <section class="card">
+    <div class="cover" aria-hidden="true"></div>
+    <div class="profile">
+      <img class="avatar" src="stone.webp" alt="Stone 的照片" width="104" height="104">
+      <h1>Stone</h1>
+      <div class="title">AI Application Engineer</div>
+      <div class="sub">Web・Electron・Workflow Automation</div>
+      <p class="tagline">把重複的人工流程，變成會自己跑的 AI 工作流程。15 年軟體開發經驗，從企業系統、前端架構到 AI 應用。</p>
+      <div class="actions">
+        <a class="btn primary" href="https://www.linkedin.com/in/ann-stone/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="stone.vcf" download="Stone.vcf">＋ 加入聯絡人</a>
+        <button class="btn" type="button" id="share">分享名片</button>
+        <button class="btn" type="button" id="qr-toggle" aria-expanded="false" aria-controls="qr">QR Code</button>
+        <a class="btn wide" href="../">查看完整履歷 →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card qr-panel" id="qr" hidden>
+    <svg role="img" aria-label="名片網址 QR Code" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 35 35" shape-rendering="crispEdges"><path fill="#ffffff" d="M0 0h35v35H0z"/><path stroke="#12131f" d="M1 1.5h7m5 0h1m3 0h5m1 0h2m2 0h7M1 2.5h1m5 0h1m2 0h2m1 0h1m2 0h1m6 0h1m3 0h1m5 0h1M1 3.5h1m1 0h3m1 0h1m1 0h2m4 0h1m3 0h1m1 0h2m1 0h2m1 0h1m1 0h3m1 0h1M1 4.5h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h1m2 0h1m3 0h1m1 0h1m1 0h1m1 0h3m1 0h1M1 5.5h1m1 0h3m1 0h1m1 0h1m1 0h1m3 0h8m1 0h1m2 0h1m1 0h3m1 0h1M1 6.5h1m5 0h1m1 0h1m2 0h2m1 0h1m3 0h1m1 0h3m3 0h1m5 0h1M1 7.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M9 8.5h3m3 0h1m1 0h1m1 0h1m1 0h2m2 0h1M1 9.5h1m1 0h5m3 0h5m1 0h2m1 0h2m1 0h2m2 0h5M1 10.5h1m1 0h1m2 0h1m1 0h1m1 0h2m2 0h2m1 0h2m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1M1 11.5h2m2 0h3m1 0h3m2 0h5m2 0h3m2 0h1m2 0h1m1 0h2M2 12.5h1m1 0h1m1 0h1m3 0h1m2 0h2m2 0h3m2 0h2m5 0h4M1 13.5h2m1 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m2 0h1m2 0h3m2 0h3m1 0h2M1 14.5h2m1 0h3m5 0h3m1 0h1m2 0h3m1 0h2m2 0h1m2 0h4M3 15.5h1m2 0h4m1 0h1m1 0h5m5 0h1m2 0h7M2 16.5h1m3 0h1m3 0h1m1 0h2m1 0h2m4 0h8m2 0h1M1 17.5h5m1 0h1m1 0h2m1 0h2m2 0h1m1 0h1m4 0h1m1 0h2m1 0h2m3 0h1M1 18.5h1m2 0h3m1 0h1m3 0h2m5 0h4m1 0h2m1 0h2m1 0h2m1 0h1M1 19.5h1m1 0h3m1 0h4m1 0h2m2 0h2m1 0h1m1 0h1m3 0h5m1 0h2M2 20.5h2m1 0h1m2 0h1m1 0h1m2 0h2m2 0h1m2 0h5m1 0h7M3 21.5h1m2 0h3m4 0h1m5 0h1m1 0h1m1 0h2m1 0h1m2 0h2m1 0h1M1 22.5h1m1 0h2m3 0h1m1 0h4m1 0h3m2 0h2m1 0h2m2 0h1m2 0h1m2 0h1M1 23.5h1m2 0h1m1 0h3m1 0h3m2 0h1m2 0h2m3 0h1m6 0h1m1 0h1M1 24.5h1m2 0h2m6 0h1m1 0h1m2 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h3M1 25.5h1m1 0h1m1 0h7m1 0h2m3 0h3m2 0h1m1 0h5m2 0h1M9 26.5h3m1 0h3m1 0h6m2 0h1m3 0h1m1 0h3M1 27.5h7m2 0h4m2 0h3m5 0h2m1 0h1m1 0h1m1 0h2M1 28.5h1m5 0h1m1 0h1m6 0h1m1 0h8m3 0h5M1 29.5h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m1 0h1m2 0h1m4 0h6M1 30.5h1m1 0h3m1 0h1m1 0h3m1 0h4m1 0h5m3 0h1m2 0h1m1 0h3M1 31.5h1m1 0h3m1 0h1m1 0h1m2 0h1m1 0h1m1 0h3m3 0h3m2 0h2m1 0h1M1 32.5h1m5 0h1m2 0h1m2 0h1m2 0h1m2 0h6m4 0h3M1 33.5h7m1 0h2m1 0h2m2 0h1m1 0h1m1 0h1m3 0h2m1 0h2m3 0h1"/></svg>
+    <p>ann-stone.github.io/resume/card/business.html</p>
+  </section>
+
+  <section class="card section" aria-labelledby="h-skills">
+    <h2 id="h-skills">專長</h2>
+    <div class="skill">
+      <div class="head"><b>AI 與自動化</b><span class="level">精通</span></div>
+      <p>設計 AI 驅動的工作流程，自動化中小企業業務流程，整合大型語言模型，開發 AI 導師系統與會計自動化。</p>
+      <div class="tags"><span class="tag">AI Agents</span><span class="tag">Agentic Workflows</span><span class="tag">AI Workflow Automation</span><span class="tag">LLM Integration</span><span class="tag">Knowledge Base</span><span class="tag">Automation</span></div>
+    </div>
+    <div class="skill">
+      <div class="head"><b>前端開發</b><span class="level">精通</span></div>
+      <p>開發多站式遊戲互動頁面，設計前端架構，實作高互動體驗與響應式設計。</p>
+      <div class="tags"><span class="tag">Vue.js</span><span class="tag">TypeScript</span><span class="tag">Vue 3</span><span class="tag">Nuxt 4</span><span class="tag">Vue 2</span><span class="tag">Pug</span></div>
+    </div>
+    <div class="skill">
+      <div class="head"><b>桌面應用開發</b><span class="level">精通</span></div>
+      <p>設計 Electron 桌面應用架構，實作即時通訊功能與跨平台穩定性優化。</p>
+      <div class="tags"><span class="tag">Electron</span><span class="tag">IPC 通訊</span><span class="tag">跨平台優化</span></div>
+    </div>
+  </section>
+
+  <section class="card section" aria-labelledby="h-cases">
+    <h2 id="h-cases">近期案例</h2>
+    <ul class="cases">
+      <li><b>茶籽堂</b><span>進行內部跨部門工作流程梳理與自動化開發，並測試 AI 開發團隊在維運工作上的成效。</span></li>
+      <li><b>會計師營所稅自動化</b><span>Telegram Bot 串起報表下載、底稿產製與規則檢核，多份文件的人工作業變成單一入口。</span></li>
+      <li><b>房仲 LINE AI 業務平台</b><span>業績追蹤、行程提醒、AI 晨報與員工培訓題庫，全部整合在 LINE 裡。</span></li>
+      <li><b>RAG AI 客服</b><span>以企業 SOP 與房源資料回答租客問題，沒把握的答案轉交真人審核。</span></li>
+    </ul>
+  </section>
+
+  <footer>© <span id="yr"></span> Stone</footer>
+</main>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+var URL_CARD = 'https://ann-stone.github.io/resume/card/business.html';
+function toast(msg){
+  var t = document.getElementById('toast');
+  t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.timer); toast.timer = setTimeout(function(){ t.hidden = true; }, 2000);
+}
+
+document.getElementById('share').addEventListener('click', function(){
+  if (navigator.share) {
+    navigator.share({ title: 'Stone｜AI Application Engineer', url: URL_CARD }).catch(function(e){ if (!e || e.name !== 'AbortError') copyLink(); });
+  } else {
+    copyLink();
+  }
+});
+function copyLink(){
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(URL_CARD).then(function(){ toast('已複製名片連結'); }, function(){ toast(URL_CARD); });
+  } else {
+    toast(URL_CARD);
+  }
+}
+
+var qrBtn = document.getElementById('qr-toggle'), qr = document.getElementById('qr');
+qrBtn.addEventListener('click', function(){
+  var show = qr.hidden;
+  qr.hidden = !show;
+  qrBtn.setAttribute('aria-expanded', String(show));
+  qrBtn.textContent = show ? '收起 QR Code' : 'QR Code';
+  if (show) qr.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+</script>
+</body>
+</html>
