@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone｜做過的服務與資歷地圖</title>
+<meta name="description" content="Stone 把公司每天重複的人工流程，做成會自己跑的 AI 系統。用動態流程圖看做過的服務與一路走來的資歷。">
+<meta property="og:title" content="Stone｜做過的服務與資歷地圖">
+<meta property="og:description" content="把每天重複的人工流程，做成會自己跑的 AI 系統">
+<meta property="og:url" content="https://ann-stone.github.io/resume/services/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1a1c2c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+@font-face{font-family:'Cubic 11';src:url('../fonts/Cubic_11.woff2') format('woff2');font-display:swap}
+:root{
+  --bg:#1a1c2c;--bg-deep:#12131f;--win:#24283f;--win-dark:#1d2033;
+  --line:#f4f0e8;--ink:#f4f0e8;--dim:#a9afcc;--gold:#ffd23f;
+  --mp:#41a6f6;--pink:#ff6b97;--shadow:rgba(0,0,0,.45);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{
+  background:var(--bg);color:var(--ink);
+  font-family:'Cubic 11','Press Start 2P',monospace;font-size:19px;line-height:1.7;
+  background-image:linear-gradient(rgba(255,255,255,.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.02) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+a{color:var(--mp);text-decoration:none}
+a:hover{color:var(--gold)}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:48px 16px 40px}
+
+nav{position:sticky;top:0;z-index:50;background:var(--bg-deep);border-bottom:4px solid var(--line);padding:10px 16px;overflow-x:auto;white-space:nowrap}
+nav .inner{max-width:1040px;margin:0 auto;display:flex;gap:6px;align-items:center}
+nav .logo{font-family:'Press Start 2P',monospace;font-size:11px;color:var(--gold);margin-right:14px}
+nav a{color:var(--ink);padding:6px 10px;font-size:18px}
+
+.hero{margin-bottom:64px}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.35;font-weight:normal;text-wrap:balance}
+h1 em{font-style:normal;color:var(--gold)}
+.hero p{color:var(--dim);max-width:34em;margin-top:14px}
+
+.win{position:relative;background:var(--win);border:4px solid var(--line);box-shadow:0 0 0 4px var(--bg-deep),8px 10px 0 var(--shadow);padding:22px 24px;margin-bottom:60px}
+.win h2{display:inline-block;position:relative;top:-42px;margin-bottom:-30px;background:var(--bg-deep);border:4px solid var(--line);padding:4px 14px;color:var(--gold);font-size:21px;font-weight:normal;letter-spacing:2px}
+
+/* 服務流程 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.tabs button{background:var(--win-dark);border:3px solid var(--dim);padding:5px 12px;font-size:17px;min-height:44px}
+.tabs button:hover{border-color:var(--gold)}
+.tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--line);color:var(--bg-deep)}
+.svc-title{font-size:26px;font-weight:normal;line-height:1.4}
+.pain{color:var(--dim);margin:4px 0 0}
+.stage{min-height:366px}
+.flow{position:relative;display:flex;align-items:stretch;gap:30px;margin:38px 0 22px;list-style:none}
+.step{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.step:not(:last-child)::after{content:'';position:absolute;right:-26px;top:50%;width:22px;height:12px;margin-top:-6px;background:var(--dim);clip-path:polygon(0 33%,55% 33%,55% 0,100% 50%,55% 100%,55% 67%,0 67%)}
+.step.done:not(:last-child)::after{background:var(--gold)}
+.node{--c:var(--mp);flex:1;background:var(--win-dark);border:4px solid var(--c);padding:16px 10px 12px;text-align:center;text-wrap:balance;font-size:17px;line-height:1.5;opacity:.5;transition:opacity .3s,transform .3s steps(4)}
+.node.ai{--c:var(--gold)}
+.node.human{--c:var(--pink)}
+.node small{display:block;color:var(--c);font-size:15px;margin-bottom:4px}
+.done .node{opacity:1}
+.now .node{opacity:1;transform:translateY(-6px);box-shadow:5px 9px 0 var(--shadow)}
+.packet{position:absolute;left:0;top:0;width:26px;height:20px;margin:-10px 0 0 -13px;z-index:3;transition:transform .7s steps(14)}
+.packet svg{display:block;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--dim);font-size:16px}
+.legend i{display:inline-block;width:14px;height:14px;margin-right:7px;border:3px solid var(--mp)}
+.legend .ai{border-color:var(--gold)}
+.legend .human{border-color:var(--pink)}
+.gain{border-left:6px solid var(--gold);padding:2px 0 2px 14px;margin-bottom:20px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--win-dark);color:var(--ink);border:4px solid var(--line);box-shadow:4px 4px 0 var(--shadow);padding:6px 16px;font-size:18px;min-height:48px}
+.btn:hover{color:var(--gold)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--shadow)}
+.btn.main{background:var(--gold);color:var(--bg-deep)}
+
+/* 資歷地圖 */
+.map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:56px 18px;padding:46px 0 30px;list-style:none}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.stop{position:relative;display:flex;justify-content:center}
+.stop button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;line-height:1.4;font-size:17px}
+.stop button::before{content:'';width:26px;height:26px;background:var(--win-dark);border:4px solid var(--dim)}
+.stop.past button::before{background:var(--gold);border-color:var(--line)}
+.stop span{background:var(--win);padding:0 6px;color:var(--dim)}
+.stop.past span{color:var(--ink)}
+.stop.here span,.stop button:hover span{color:var(--gold)}
+.hero-sprite{position:absolute;left:0;top:0;width:48px;height:48px;margin:-52px 0 0 -24px;z-index:3;pointer-events:none;transition:transform .8s steps(16)}
+.info{background:var(--win-dark);border:4px solid var(--line);padding:16px 20px;min-height:148px}
+.info h3{color:var(--gold);font-size:22px;font-weight:normal}
+
+/* 合作方式 */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;counter-reset:n}
+.how li{counter-increment:n;border-top:4px solid var(--gold);padding-top:10px;color:var(--dim);font-size:17px;line-height:1.6}
+.how b{display:block;color:var(--ink);font-weight:normal;font-size:20px}
+.how b::before{content:counter(n) '. ';color:var(--gold)}
+
+.contact{display:flex;flex-wrap:wrap;gap:14px}
+.note{color:var(--dim);font-size:16px;margin-top:14px}
+footer{text-align:center;color:var(--dim);font-size:15px;border-top:4px solid var(--line);padding:24px 16px 32px;background:var(--bg-deep)}
+
+@media (max-width:760px){
+  .win{padding:20px 14px}
+  .stage{min-height:0}
+  .flow{flex-direction:column;gap:26px;margin:26px 0 20px 14px}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-20px;margin:0 0 0 -11px;transform:rotate(90deg)}
+  .node{padding:10px 12px}
+  .now .node{transform:none}
+  .map{grid-template-columns:1fr 1fr;gap:54px 8px}
+  .how{grid-template-columns:1fr 1fr}
+  .contact .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="頁面導覽">
+  <div class="inner">
+    <span class="logo">STONE.EXE</span>
+    <a href="#services">做過的服務</a>
+    <a href="#career">資歷地圖</a>
+    <a href="#how">合作方式</a>
+    <a href="#contact">聯絡</a>
+    <a href="../index.html">完整履歷</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>把每天重複的人工流程，<em>做成會自己跑的 AI 系統</em></h1>
+    <p>我是 Stone，15 年軟體開發經驗。下面每張圖都是我做過的服務：資料從哪裡進來、哪一步交給 AI、哪一步一定由人決定。</p>
+  </header>
+
+  <section class="win" id="services">
+    <h2>做過的服務</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="stage">
+      <h3 class="svc-title" id="svc-title"></h3>
+      <p class="pain" id="svc-pain"></p>
+      <ol class="flow" id="flow"></ol>
+      <p class="gain" id="svc-gain"></p>
+    </div>
+    <div class="ctrl">
+      <div class="legend">
+        <span><i class="human"></i>人決定</span><span><i class="ai"></i>AI 處理</span><span><i></i>程式自動執行</span>
+      </div>
+      <button class="btn" type="button" id="play">暫停</button>
+    </div>
+  </section>
+
+  <section class="win" id="career">
+    <h2>資歷地圖</h2>
+    <ol class="map" id="map"></ol>
+    <div class="info"><h3 id="job-title"></h3><p id="job-text"></p></div>
+  </section>
+
+  <section class="win" id="how">
+    <h2>合作方式</h2>
+    <ol class="how">
+      <li><b>看真實案例</b>請你拿最近一次的實際工作，從頭走一遍給我看。</li>
+      <li><b>分清楚誰做</b>一起決定哪些自動跑、哪些一定要人核准。</li>
+      <li><b>和人工並行</b>新流程先跟原本的做法一起跑，比對結果。</li>
+      <li><b>確認後上線</b>結果一致、你同意了，才正式換過去。</li>
+    </ol>
+  </section>
+
+  <section class="win" id="contact">
+    <h2>聯絡 Stone</h2>
+    <div class="contact">
+      <a class="btn main" href="mailto:ann.stone.for.work@gmail.com">寄 Email</a>
+      <a class="btn" href="https://t.me/Stone_For_OS" target="_blank" rel="noopener">Telegram @Stone_For_OS</a>
+      <a class="btn" href="https://github.com/Ann-Stone/resume/issues/new" target="_blank" rel="noopener">在 GitHub 留 issue</a>
+      <a class="btn" href="../card/index.html">數位名片</a>
+    </div>
+    <p class="note">GitHub issue 是公開的，公司內部資料請改用 Email 或 Telegram。</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Stone</footer>
+
+<script>
+// 節點格式：[負責者, 文字]；負責者 h=人、a=AI、s=程式。一個步驟放多個節點代表分岔。
+var SERVICES = [
+  { tab:'會計師', title:'營所稅底稿自動化',
+    pain:'原本要跨多份文件下載報表、手動彙整，再逐條檢查。',
+    steps:[[['h','會計師在 Telegram 下指令']],[['s','下載企業報表']],[['s','整合資料']],[['s','產出底稿']],[['s','依規則表檢核']],[['h','會計師確認後申報']]],
+    gain:'多份文件的人工作業，變成一個操作入口。稅務檢核用固定規則，不讓 AI 猜。' },
+  { tab:'包租代管', title:'LINE AI 客服',
+    pain:'租客的問題很多，答案散在 SOP、房務規範和房源資料裡。',
+    steps:[[['h','租客在 LINE 提問']],[['a','查 SOP 與房源資料']],[['a','判斷有沒有把握']],[['a','有把握：直接回覆'],['h','沒把握：業者審核']]],
+    gain:'常見問題 AI 先回答，沒把握的轉給真人，不讓 AI 亂講話影響營運。' },
+  { tab:'房仲', title:'LINE 業務管理與培訓平台',
+    pain:'業績、行程和新人訓練各管各的，主管很難一次看清楚。',
+    steps:[[['h','業務在 LINE 更新行程與業績']],[['s','自動提醒與追蹤']],[['a','整理晨報、分析謄本']],[['a','出每日教學與考題']],[['h','主管掌握團隊狀況']]],
+    gain:'日常營運、業務管理和員工培訓，都在大家本來就在用的 LINE 裡完成。' },
+  { tab:'房務訂房', title:'讓 AI 電話客服接上舊系統',
+    pain:'既有的房務系統沒有 API，AI 客服查不到房源，也訂不了房。',
+    steps:[[['h','客人打電話詢問']],[['a','AI 電話客服聽懂需求']],[['s','中介層代替人操作舊系統']],[['s','查房源、送出預訂']],[['a','回覆客人結果']]],
+    gain:'不用大改原本的系統，也能讓 AI 查房源和訂房。' },
+  { tab:'零售品牌', title:'跨部門流程梳理與自動化（進行中）',
+    pain:'同一件事經過好幾個部門，每個部門都有自己的表格和做法。',
+    steps:[[['h','訪談各部門實際做法']],[['h','找出重複的工作']],[['s','做成線上系統']],[['h','部門試用並回饋']],[['a','AI 開發團隊協助維運（測試中）']]],
+    gain:'先看懂現場怎麼做事，再決定哪一段值得自動化。' },
+  { tab:'線上課程', title:'課程與 AI 工具存取平台',
+    pain:'AI 工具的網址一旦外流，沒買課的人也能用。',
+    steps:[[['h','學員購買課程']],[['s','平台確認購買權限']],[['s','後端代為開啟工具']],[['a','學員使用 AI 工具']]],
+    gain:'買了課才能用工具，原始網址不會直接暴露。' },
+  { tab:'短影音', title:'講稿變成影片的產線',
+    pain:'每支影片都要配音、對字幕、剪接，再加上片頭片尾。',
+    steps:[[['h','提供講稿與錄影']],[['a','AI 配音']],[['s','對齊畫面與字幕']],[['s','加片頭片尾、輸出影片']]],
+    gain:'創作者專心寫內容，重複的後製交給流程。' },
+  { tab:'軟體團隊', title:'AI 開發與驗收流水線',
+    pain:'工程師花很多時間在檢查、截圖驗收和寫說明文件。',
+    steps:[[['h','建立需求單']],[['a','AI 分析並開發']],[['s','自動檢查與測試']],[['a','沒過就修正，直到通過']],[['s','截圖錄影回寫需求單']],[['h','工程師審核後合併']]],
+    gain:'重複的檢查交給 AI，要不要上線由工程師決定。' }
+];
+var JOBS = [
+  ['遊戲公司實習','遊戲橘子數位科技','和同期實習生一起做出測試追蹤系統，把散落的測試清單與問題回報集中管理。'],
+  ['醫院與議會系統','全端工程師','開發耕莘醫院線上測驗系統與台北市議會系統，開始直接和承辦人員談需求。'],
+  ['政府系統','全端工程師・凌群電腦','參與勞保局、公路監理與警政署等系統。把約 3 分鐘的報表縮短到 1 分鐘內，也把要進機房用 USB 搬檔的工作搬到座位上完成。'],
+  ['電商平台','全端工程師・東森得易購','開發 B2B／B2C 網站與圖片管理系統，減少人工管理素材與上架的工作。'],
+  ['企業辦公軟體','前端工程師','開發集團內部的聊天與辦公桌面軟體，請假、報帳、審批都能在聊天訊息裡處理。'],
+  ['即時通訊與大型平台','前端工程師','負責跨電腦、手機與桌面版的即時通訊產品架構，處理大量即時資料同步。'],
+  ['AI 工具實驗','自由接案','用 AI 快速完成看盤通知、語音翻譯、資產管理等工具，親手驗證 AI 能做到哪裡。'],
+  ['企業 AI 自動化','現在','直接和各產業的企業主合作，從訪談、設計、開發到部署，把人工流程變成 AI 工作流程。']
+];
+var ROLE = { h:['human','人'], a:['ai','AI'], s:['sys','程式'] };
+var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+var narrow = matchMedia('(max-width:760px)');
+var $ = function(id){ return document.getElementById(id); };
+function el(tag, cls, text){ var e = document.createElement(tag); if(cls) e.className = cls; if(text) e.textContent = text; return e; }
+$('yr').textContent = new Date().getFullYear();
+
+/* ---------- 服務流程 ---------- */
+var flow = $('flow'), packet, svc = 0, step = 0, playing = !reduced, visible = false, tour = true, timer;
+SERVICES.forEach(function(s, i){
+  var b = el('button', '', s.tab); b.type = 'button';
+  b.onclick = function(){ tour = false; showService(i); schedule(); };
+  $('tabs').appendChild(b);
+});
+function showService(i){
+  svc = i;
+  var s = SERVICES[i];
+  [].forEach.call($('tabs').children, function(b, k){ b.setAttribute('aria-pressed', String(k === i)); });
+  $('svc-title').textContent = s.title;
+  $('svc-pain').textContent = s.pain;
+  $('svc-gain').textContent = s.gain;
+  flow.textContent = '';
+  s.steps.forEach(function(nodes){
+    var li = el('li', 'step');
+    nodes.forEach(function(n){
+      var d = el('div', 'node ' + ROLE[n[0]][0]);
+      d.appendChild(el('small', '', ROLE[n[0]][1]));
+      d.appendChild(document.createTextNode(n[1]));
+      li.appendChild(d);
+    });
+    flow.appendChild(li);
+  });
+  packet = el('li', 'packet'); packet.setAttribute('aria-hidden', 'true');
+  packet.innerHTML = '<svg viewBox="0 0 13 10" shape-rendering="crispEdges"><path fill="#12131f" d="M0 0h13v10H0z"/><path fill="#f4f0e8" d="M1 1h11v8H1z"/><path fill="#ff6b97" d="M1 1h2v1H1zM3 2h1v1H3zM4 3h1v1H4zM5 4h3v1H5zM8 3h1v1H8zM9 2h1v1H9zM10 1h2v1h-2z"/></svg>';
+  if (!reduced) flow.insertBefore(packet, flow.firstChild);
+  setStep(reduced ? s.steps.length - 1 : 0);
+}
+function steps(){ return flow.querySelectorAll('.step'); }
+function setStep(n){
+  step = n;
+  [].forEach.call(steps(), function(li, k){
+    li.classList.toggle('done', k <= n);
+    li.classList.toggle('now', k === n && !reduced);
+  });
+  placePacket();
+}
+function placePacket(){
+  var li = steps()[step]; if (!li) return;
+  var vertical = narrow.matches;
+  var x = vertical ? 0 : li.offsetLeft + li.offsetWidth / 2;
+  var y = vertical ? li.offsetTop + li.offsetHeight / 2 : -6;
+  packet.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+}
+function schedule(){
+  clearTimeout(timer);
+  if (!playing || !visible) return;
+  var last = step >= SERVICES[svc].steps.length - 1;
+  timer = setTimeout(function(){
+    // 點過分頁就停在那個服務重播；手機版也不自動換，避免下方內容跳動
+    if (!last) setStep(step + 1);
+    else showService(tour && !narrow.matches ? (svc + 1) % SERVICES.length : svc);
+    schedule();
+  }, last ? 4200 : 1500);
+}
+function setPlaying(p){ playing = p; $('play').textContent = p ? '暫停' : '播放'; schedule(); }
+$('play').onclick = function(){ tour = true; setPlaying(!playing); };
+new IntersectionObserver(function(es){ visible = es[es.length - 1].isIntersecting; schedule(); }).observe($('services'));
+
+/* ---------- 資歷地圖 ---------- */
+var map = $('map'), stops = [], job = 0, walkTimer, walkWatch, NS = 'http://www.w3.org/2000/svg';
+var svg = document.createElementNS(NS, 'svg'), road = document.createElementNS(NS, 'polyline'), trail = document.createElementNS(NS, 'polyline');
+svg.setAttribute('aria-hidden', 'true');
+[[road, '#a9afcc'], [trail, '#ffd23f']].forEach(function(p){
+  p[0].setAttribute('fill', 'none'); p[0].setAttribute('stroke', p[1]);
+  p[0].setAttribute('stroke-width', '4'); p[0].setAttribute('stroke-dasharray', '10 8');
+  svg.appendChild(p[0]);
+});
+map.appendChild(svg);
+JOBS.forEach(function(j, i){
+  var li = el('li', 'stop'), b = el('button'); b.type = 'button';
+  b.appendChild(el('span', '', j[0]));
+  b.onclick = function(){ clearTimeout(walkTimer); if (walkWatch) walkWatch.disconnect(); setJob(i); };
+  li.appendChild(b); map.appendChild(li); stops.push(li);
+});
+var sprite = el('li', 'hero-sprite'); sprite.setAttribute('aria-hidden', 'true');
+sprite.innerHTML = '<svg viewBox="0 0 16 16" width="48" height="48" shape-rendering="crispEdges"><path fill="#5d3a2e" d="M4 1h8v1H4zM3 2h10v1H3zM2 3h12v3H2zM2 6h1v5H2zM13 6h1v5h-1zM3 6h1v1H3zM12 6h1v1h-1z"/><path fill="#f2c9a0" d="M4 6h8v1H4zM3 7h10v4H3zM7 11h2v1H7z"/><path fill="#26233a" d="M5 8h1v2H5zM10 8h1v2h-1z"/><path fill="#ff9e9e" d="M4 10h1v1H4zM11 10h1v1h-1z"/><path fill="#c96a5a" d="M7 10h2v1H7z"/><path fill="#41a6f6" d="M5 12h6v1H5zM4 13h8v3H4z"/></svg>';
+map.appendChild(sprite);
+function layoutMap(){
+  // 蛇行排列：偶數列由左到右，奇數列由右到左，讓路線連續
+  var cols = narrow.matches ? 2 : 4;
+  stops.forEach(function(li, i){
+    var r = Math.floor(i / cols), c = i % cols;
+    li.style.gridRow = r + 1;
+    li.style.gridColumn = (r % 2 ? cols - c : c + 1);
+  });
+  drawMap();
+}
+function centre(li){ return [li.offsetLeft + li.offsetWidth / 2, li.offsetTop + 13]; }
+function drawMap(){
+  var pts = stops.map(centre);
+  road.setAttribute('points', pts.join(' '));
+  trail.setAttribute('points', pts.slice(0, job + 1).join(' '));
+  sprite.style.transform = 'translate(' + pts[job][0] + 'px,' + pts[job][1] + 'px)';
+}
+function setJob(i){
+  job = i;
+  stops.forEach(function(li, k){ li.classList.toggle('past', k <= i); li.classList.toggle('here', k === i); });
+  $('job-title').textContent = JOBS[i][0] + '｜' + JOBS[i][1];
+  $('job-text').textContent = JOBS[i][2];
+  drawMap();
+}
+function walk(){ if (job < JOBS.length - 1) { setJob(job + 1); walkTimer = setTimeout(walk, 2600); } }
+
+/* ---------- 啟動 ---------- */
+showService(0);
+layoutMap();
+setJob(reduced ? JOBS.length - 1 : 0);
+if (reduced) $('play').hidden = true;
+else {
+  walkWatch = new IntersectionObserver(function(es, ob){
+    if (es[0].isIntersecting) { ob.disconnect(); walkTimer = setTimeout(walk, 1800); }
+  }, { threshold: .4 });
+  walkWatch.observe($('career'));
+}
+function relayout(){ placePacket(); layoutMap(); }
+addEventListener('resize', relayout);
+document.fonts.ready.then(relayout);
+</script>
+</body>
+</html>
