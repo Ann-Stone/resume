@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone｜完整履歷</title>
+<meta name="description" content="15 年軟體開發經驗，從企業系統、前端架構到 AI 應用">
+<meta property="og:title" content="Stone｜完整履歷">
+<meta property="og:description" content="15 年軟體開發經驗，從企業系統、前端架構到 AI 應用">
+<meta property="og:url" content="https://ann-stone.github.io/resume/business.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f3a5f">
+<style>
+:root{
+  --accent:#1f3a5f;--accent-2:#2f6fb3;--accent-soft:#e9f0f8;
+  --ink:#1d2733;--muted:#5b6673;--line:#d9e0e8;--bg:#f3f5f8;--card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:var(--accent-2);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .inner{max-width:1040px;margin:0 auto;padding:0 20px;display:flex;gap:22px;align-items:center}
+nav b{color:var(--accent);font-size:18px}
+nav a{color:var(--muted);font-size:15px;padding:15px 0}
+nav a:hover{color:var(--accent)}
+.hero{padding:56px 0 48px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.35;color:var(--accent);text-wrap:balance}
+.hero p{color:var(--muted);max-width:36em;margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:28px}
+h2{font-size:24px;line-height:1.4;color:var(--accent);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
+.btn:hover{border-color:var(--accent-2)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.note{color:var(--muted);font-size:15px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 32px}
+
+.hero{display:flex;gap:28px;align-items:center}
+.hero img{width:132px;height:132px;border-radius:50%;flex:none}
+.hero .role{color:var(--accent-2);font-weight:600;margin-top:2px}
+.hero .line{margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px 32px}
+h3{font-size:18px;line-height:1.5}
+.grid p{color:var(--muted);font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin-top:10px}
+.tags li{font-size:14px;line-height:1.5;border:1px solid var(--line);border-radius:6px;padding:2px 8px;color:var(--muted)}
+.jobs{list-style:none}
+.jobs>li{position:relative;padding:0 0 30px 30px}
+.jobs>li::before{content:'';position:absolute;left:0;top:7px;width:13px;height:13px;border-radius:50%;background:var(--accent-2)}
+.jobs>li:not(:last-child)::after{content:'';position:absolute;left:6px;top:26px;bottom:-1px;width:1px;background:var(--line)}
+.jobs>li:last-child{padding-bottom:0}
+.jobs .org{color:var(--muted)}
+.jobs ul:not(.tags){padding-left:1.2em;margin-top:6px;font-size:16px}
+@media (max-width:760px){
+  .hero{padding:32px 0;gap:18px;align-items:flex-start;flex-direction:column}
+  .panel{padding:22px 18px}
+  .contact .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav aria-label="頁面導覽">
+  <div class="inner">
+    <b>Stone</b>
+    <a href="#skills">專長</a>
+    <a href="#jobs">經歷</a>
+    <a href="#works">作品</a>
+    <a href="#more">證照與社群</a>
+    <a href="#contact">聯絡</a>
+    <a href="services/business.html">服務案例</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <img src="card/stone.webp" alt="Stone 的照片" width="132" height="132">
+    <div>
+      <h1>Stone</h1>
+      <div class="role">AI Application Engineer・Web・Electron・Workflow Automation</div>
+      <p class="line">把重複的人工流程，變成會自己跑的 AI 工作流程。15 年軟體開發經驗，從企業系統、前端架構到 AI 應用。</p>
+    </div>
+  </header>
+
+  <section class="panel" id="skills">
+    <h2>專長</h2>
+    <div class="grid">
+      <div>
+        <h3>AI 工具</h3>
+        <p>使用 Gemini、Claude Code、Codex 設計 workflow，將 code review 與冒煙測試自動化。</p>
+        <ul class="tags"><li>Claude Code</li><li>Gemini</li><li>Codex</li><li>n8n</li></ul>
+      </div>
+      <div>
+        <h3>前端框架與技術</h3>
+        <p>以 Vue 3 + TypeScript + TSX 架構專案，搭配 Vue Router / Vuex 打造高可維護性應用。</p>
+        <ul class="tags"><li>Vue 3</li><li>Nuxt</li><li>TypeScript</li><li>TSX</li><li>Echarts</li></ul>
+      </div>
+      <div>
+        <h3>桌面應用與跨平台</h3>
+        <p>開發 Electron 聊天與辦公室應用，熟悉主／渲染進程架構設計與 IPC 通訊封裝。</p>
+        <ul class="tags"><li>Electron</li><li>IPC</li></ul>
+      </div>
+      <div>
+        <h3>前端互動與特效</h3>
+        <p>輪盤抽獎、點讚 +1 等互動特效；WebSocket 即時聊天與 @ 提及；Canvas 截圖標註。</p>
+        <ul class="tags"><li>WebSocket</li><li>Canvas</li><li>Transition</li><li>Directive</li></ul>
+      </div>
+      <div>
+        <h3>後端與伺服器</h3>
+        <p>維護與翻新 Node Express 專案，接入 AWS SDK 實作翻譯與檔案上傳，建立 CI/CD 流程。</p>
+        <ul class="tags"><li>Node.js</li><li>AWS SDK</li><li>Drone</li><li>Argo Workflow</li></ul>
+      </div>
+      <div>
+        <h3>樣式與界面設計</h3>
+        <p>使用 Tailwind 進行樣式設計，並以 Figma 進行界面設計與規格溝通。</p>
+        <ul class="tags"><li>Tailwind</li><li>Figma</li><li>RWD</li></ul>
+      </div>
+      <div>
+        <h3>錯誤追蹤與監控</h3>
+        <p>GA、Rollbar 錯誤追蹤；Sentry 條件式告警串接 Telegram 即時通知。</p>
+        <ul class="tags"><li>Sentry</li><li>Rollbar</li><li>GA</li><li>Telegram Bot</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="jobs">
+    <h2>經歷</h2>
+    <ol class="jobs">
+      <li>
+        <h3>AI 自動化與自由接案</h3>
+        <p class="org">職涯空檔・外包與自動化實驗</p>
+        <ul>
+          <li>外包：虛擬銀行與遊戲包網（RWD）前端實作與互動特效</li>
+          <li>釐清中小企業重複工作痛點並自動化——已有會計、房仲業務／教育訓練流程上線案例</li>
+          <li>Side projects：期貨看盤通知（Electron + Python）、即時語音翻譯（n8n + Gemini）、個人資產負債表系統</li>
+        </ul>
+        <ul class="tags"><li>Nuxt 3</li><li>Next.js</li><li>Electron</li><li>Python</li><li>n8n</li></ul>
+      </li>
+      <li>
+        <h3>前端工程師</h3>
+        <ul>
+          <li>開發多站式遊戲前台（RWD），以多子模組管理環境變數與 10+ 套皮膚設定</li>
+          <li>客製化指令搭配 Skills，建立自動化 code review 與冒煙測試流程</li>
+          <li>參加技術講座與線上課程，並於公司內部分享</li>
+        </ul>
+        <ul class="tags"><li>Nuxt 4</li><li>Vue 3</li><li>Tailwind</li><li>Drone</li><li>Claude Code</li></ul>
+      </li>
+      <li>
+        <h3>前端工程師</h3>
+        <ul>
+          <li>IM 即時通訊產品（PC / Mobile / Electron）整體前端架構設計：WebSocket 訊息流、狀態同步與效能優化</li>
+          <li>體育包網與聊天應用的元件化／微前端拆分策略，提升跨專案複用能力</li>
+          <li>重構 Node Express 專案，統一環境變數管理與建置流程</li>
+          <li>自製 i18n Parser 工具，自動轉換中文頁面為多語系 key</li>
+        </ul>
+        <ul class="tags"><li>Vue 3 + TSX</li><li>Electron</li><li>Node.js</li><li>AWS SDK</li><li>ECharts</li></ul>
+      </li>
+      <li>
+        <h3>前端工程師</h3>
+        <ul>
+          <li>體育包網前台（PC / Mobile）高互動體驗開發，兼顧 RWD 與效能</li>
+          <li>OA 辦公室聊天應用（Electron）桌面端架構規劃與即時通訊核心功能</li>
+          <li>Canvas 截圖標註、輪盤抽獎、點讚 +1 特效；cursor 控制實作 @ 提及</li>
+          <li>封裝內部共用組件 package；Sentry 告警串接 Telegram Bot</li>
+          <li>協助前端招募技術評估，依 Scrum 與 360 回饋優化團隊流程</li>
+        </ul>
+        <ul class="tags"><li>JavaScript</li><li>Electron</li><li>WebSocket</li><li>Canvas</li><li>Sentry</li></ul>
+      </li>
+      <li>
+        <h3>職涯空檔：日本深度旅行</h3>
+        <p class="org">日本・福岡 → 東京</p>
+        <ul>
+          <li>與大學同學深遊日本，走訪日本百名城聽導覽（最推：竹田城）</li>
+          <li>路上獲熱心日人搭載、青旅裡與各國旅人交流</li>
+        </ul>
+      </li>
+      <li>
+        <h3>全端工程師</h3>
+        <p class="org">東森得易購股份有限公司</p>
+        <ul>
+          <li>電商 B2B / B2C 網站與 Node 圖片管理系統</li>
+          <li>以 consul 做 Service Discovery，處理後端服務分流與狀態管理</li>
+          <li>研究 Angular 2 並向團隊與技術長 Demo 評估；支援 C2C React 開發</li>
+        </ul>
+      </li>
+      <li>
+        <h3>全端工程師</h3>
+        <p class="org">凌群電腦股份有限公司</p>
+        <ul>
+          <li>開發勞保局、公路監理局與警政署等 7+ 套政府業務系統（C#.NET / Java JSP）</li>
+          <li>WebSocket 檔案續傳：前端切分、後端合併與分段狀態記錄</li>
+          <li>SQL tuning 將 3 分鐘報表壓到 1 分鐘內；串接 Google API 做關聯式圖形渲染</li>
+        </ul>
+      </li>
+      <li>
+        <h3>全端工程師</h3>
+        <ul>
+          <li>耕莘醫院線上測驗系統、台北市議會系統（ASP + VBScript）</li>
+          <li>實作亂數產題與時間到自動踢出機制、多資料表即時報表</li>
+        </ul>
+      </li>
+      <li>
+        <h3>遊戲實習生</h3>
+        <p class="org">遊戲橘子數位科技</p>
+        <ul>
+          <li>設計測試追蹤系統，管理測試清單與問題回報，優化測試流程</li>
+        </ul>
+      </li>
+    </ol>
+  </section>
+
+  <section class="panel" id="works">
+    <h2>作品</h2>
+    <div class="grid">
+      <div>
+        <h3>即時語音翻譯</h3>
+        <p>為參加研討會開發的小工具：webhook 觸發 n8n，以 Gemini 2.5 Flash 即時翻譯。</p>
+        <ul class="tags"><li>n8n</li><li>JavaScript</li></ul>
+      </div>
+      <div>
+        <h3>期貨訊號通知工具</h3>
+        <p>串接券商 API 的訊號通知：FastAPI 版發送 Line 通知；Electron 桌面版資料全存使用者端。</p>
+        <ul class="tags"><li>Python</li><li>FastAPI</li><li>Electron</li><li>React</li></ul>
+      </div>
+      <div>
+        <h3>聊天 + OA 桌面應用</h3>
+        <p>Electron 辦公室＋即時聊天桌面應用，整合 IPC 與 WebSocket。</p>
+        <ul class="tags"><li>Vue 全家桶</li><li>Electron</li></ul>
+      </div>
+      <div>
+        <h3>轉盤活動</h3>
+        <p>CSS + JS 手刻的輪盤中獎活動特效。</p>
+        <ul class="tags"><li>Vue 全家桶</li><li>CSS 動畫</li></ul>
+      </div>
+      <div>
+        <h3>個人資產管理系統</h3>
+        <p>Flask API + SQLite + Vue，串接電子發票、匯率與股價；預算預測功能重構中。</p>
+        <ul class="tags"><li>Python</li><li>Flask</li><li>SQLite</li></ul>
+      </div>
+      <div>
+        <h3>CRM 系統</h3>
+        <p>與設計師合作的切版外包，負責 Vue 頁面切版、RWD 與 UX 規格討論。</p>
+        <ul class="tags"><li>Vue 3</li><li>pinia</li><li>Element UI</li></ul>
+      </div>
+      <div>
+        <h3>房地查找平台</h3>
+        <p>不動產資訊整合外包：前端 Vue 實作、API 對接，偶而支援後端 Python / SQL 除錯。</p>
+        <ul class="tags"><li>Vue 3</li><li>Django</li></ul>
+      </div>
+      <div>
+        <h3>財務管理系統</h3>
+        <p>與全端同事合作的外包，負責前端 Vue 頁面與後端 API 資料結構協作。</p>
+        <ul class="tags"><li>Vue 全家桶</li><li>Webpack</li></ul>
+      </div>
+      <div>
+        <h3>藝術品 NFT 交易系統</h3>
+        <p>與區塊鏈後端合作：前端 Vue 架構建置、開發與部署。</p>
+        <ul class="tags"><li>Vue 全家桶</li><li>SCSS</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="more">
+    <h2>證照與社群</h2>
+    <div class="grid">
+      <div><h3>JLPT N1</h3><p>日語能力試驗最高級，生活會話 OK</p></div>
+      <div><h3>Google 數位行銷學程</h3><p>數位人才探索計劃</p></div>
+      <div><h3>讀書會小組長</h3><p>台北線下讀書會，從 1 組 6 人帶到北桃六組、南部一組</p></div>
+      <div><h3>元智大學</h3><p>資訊管理學系 學士</p></div>
+      <div><h3>日本百名城巡禮</h3><p>福岡進、東京出，最推竹田城</p></div>
+      <div><h3>AI 工作流實踐者</h3><p>AI Agent 開發全自動化團隊</p></div>
+    </div>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>聯絡 Stone</h2>
+    <div class="contact">
+      <a class="btn main" href="mailto:ann.stone.for.work@gmail.com">寄 Email</a>
+      <a class="btn" href="https://t.me/Stone_For_OS" target="_blank" rel="noopener">Telegram @Stone_For_OS</a>
+      <a class="btn" href="https://github.com/Ann-Stone/resume/issues/new" target="_blank" rel="noopener">在 GitHub 留 issue</a>
+      <a class="btn" href="card/business.html">數位名片</a>
+    </div>
+    <p class="note">GitHub issue 是公開的，公司內部資料請改用 Email 或 Telegram。</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Stone</footer>
+<script>document.getElementById('yr').textContent = new Date().getFullYear();</script>
+</body>
+</html>

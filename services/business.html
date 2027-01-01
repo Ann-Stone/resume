@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stone｜服務案例與資歷</title>
+<meta name="description" content="把每天重複的人工流程，做成會自己跑的 AI 系統">
+<meta property="og:title" content="Stone｜服務案例與資歷">
+<meta property="og:description" content="把每天重複的人工流程，做成會自己跑的 AI 系統">
+<meta property="og:url" content="https://ann-stone.github.io/resume/services/business.html">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f3a5f">
+<style>
+:root{
+  --accent:#1f3a5f;--accent-2:#2f6fb3;--accent-soft:#e9f0f8;
+  --ink:#1d2733;--muted:#5b6673;--line:#d9e0e8;--bg:#f3f5f8;--card:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;font-size:17px;line-height:1.7}
+a{color:var(--accent-2);text-decoration:none}
+button{font:inherit;color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent-2);outline-offset:2px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px 48px}
+nav{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav .inner{max-width:1040px;margin:0 auto;padding:0 20px;display:flex;gap:22px;align-items:center}
+nav b{color:var(--accent);font-size:18px}
+nav a{color:var(--muted);font-size:15px;padding:15px 0}
+nav a:hover{color:var(--accent)}
+.hero{padding:56px 0 48px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.35;color:var(--accent);text-wrap:balance}
+.hero p{color:var(--muted);max-width:36em;margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:28px;margin-bottom:28px}
+h2{font-size:24px;line-height:1.4;color:var(--accent);margin-bottom:18px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:9px 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:16px;font-weight:600}
+.btn:hover{border-color:var(--accent-2)}
+.btn.main{background:var(--accent);border-color:var(--accent);color:#fff}
+.contact{display:flex;flex-wrap:wrap;gap:12px}
+.note{color:var(--muted);font-size:15px;margin-top:14px}
+footer{text-align:center;color:var(--muted);font-size:14px;padding:0 20px 32px}
+
+/* 服務流程 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tabs button{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px;min-height:44px}
+.tabs button:hover{border-color:var(--accent-2)}
+.tabs button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+.svc-title{font-size:22px;line-height:1.4}
+.pain{color:var(--muted)}
+.stage{min-height:350px}
+.flow{position:relative;display:flex;align-items:stretch;gap:30px;margin:34px 0 24px;list-style:none}
+.step{flex:1 1 0;min-width:0;position:relative;display:flex;flex-direction:column;gap:12px}
+.step:not(:last-child)::after{content:'';position:absolute;right:-24px;top:50%;width:18px;height:12px;margin-top:-6px;background:#b6c1cd;clip-path:polygon(0 42%,60% 42%,60% 0,100% 50%,60% 100%,60% 58%,0 58%)}
+.step.done:not(:last-child)::after{background:var(--accent-2)}
+.node{--c:var(--muted);--t:#f1f3f6;flex:1;background:var(--t);border:1px solid var(--c);border-radius:10px;padding:16px 10px 14px;text-align:center;text-wrap:balance;font-size:16px;line-height:1.5;opacity:.5;transition:opacity .3s,transform .3s}
+.node.ai{--c:#2f6fb3;--t:#e9f0f8}
+.node.human{--c:#b04a1f;--t:#fbf0ea}
+.node small{display:block;color:var(--c);font-size:14px;font-weight:600;margin-bottom:4px}
+.done .node{opacity:1}
+.now .node{opacity:1;transform:translateY(-6px);box-shadow:0 8px 18px rgba(31,58,95,.16)}
+.packet{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;z-index:3;transition:transform .7s ease-in-out}
+.packet i{display:block;height:100%;border-radius:50%;background:var(--accent);border:3px solid #fff;box-shadow:0 1px 4px rgba(31,58,95,.5)}
+.gain{font-weight:600;color:var(--accent);margin-bottom:20px}
+.ctrl{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.legend{display:flex;flex-wrap:wrap;gap:4px 20px;color:var(--muted);font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;margin-right:7px;border-radius:3px;background:var(--muted)}
+.legend .ai{background:#2f6fb3}
+.legend .human{background:#b04a1f}
+
+/* 資歷路線 */
+.map{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:48px 18px;padding:28px 0 30px;list-style:none}
+.map>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.road{fill:none;stroke:#cdd6e0;stroke-width:3}
+.road.trail{stroke:var(--accent-2)}
+.stop{position:relative;display:flex;justify-content:center}
+.stop button{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:8px;width:100%;line-height:1.4;font-size:16px}
+.stop button::before{content:'';width:26px;height:26px;border-radius:50%;background:var(--card);border:3px solid #b6c1cd}
+.stop.past button::before{background:var(--accent-2);border-color:var(--accent-2)}
+.stop span{background:var(--card);padding:0 6px;color:var(--muted)}
+.stop.past span{color:var(--ink)}
+.stop.here span,.stop button:hover span{color:var(--accent-2);font-weight:600}
+.hero-sprite{position:absolute;left:0;top:0;width:42px;height:42px;margin:-21px 0 0 -21px;z-index:3;pointer-events:none;transition:transform .8s ease-in-out}
+.hero-sprite i{display:block;height:100%;border-radius:50%;border:3px solid var(--accent)}
+.info{background:var(--accent-soft);border-radius:10px;padding:18px 22px;min-height:132px}
+.info h3{color:var(--accent);font-size:19px}
+
+/* 合作方式 */
+.how{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;list-style:none;counter-reset:n}
+.how li{counter-increment:n;color:var(--muted);font-size:16px;line-height:1.65}
+.how b{display:block;color:var(--ink);font-size:18px}
+.how b::before{content:counter(n) '. ';color:var(--accent-2)}
+
+@media (max-width:760px){
+  .hero{padding:36px 0 32px}
+  .panel{padding:22px 18px}
+  .stage{min-height:0}
+  .flow{flex-direction:column;gap:26px;margin:24px 0 20px 10px}
+  .step:not(:last-child)::after{right:auto;left:50%;top:auto;bottom:-19px;margin:0 0 0 -9px;transform:rotate(90deg)}
+  .node{padding:10px 12px}
+  .now .node{transform:none}
+  .map{grid-template-columns:1fr 1fr;gap:46px 8px}
+  .how{grid-template-columns:1fr 1fr}
+  .contact .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+
+<nav aria-label="頁面導覽">
+  <div class="inner">
+    <b>Stone</b>
+    <a href="#services">服務案例</a>
+    <a href="#career">資歷</a>
+    <a href="#how">合作方式</a>
+    <a href="#contact">聯絡</a>
+    <a href="../business.html">完整履歷</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>把每天重複的人工流程，做成會自己跑的 AI 系統</h1>
+    <p>我是 Stone，15 年軟體開發經驗。下面每張圖都是我做過的服務：資料從哪裡進來、哪一步交給 AI、哪一步一定由人決定。</p>
+  </header>
+
+  <section class="panel" id="services">
+    <h2>服務案例</h2>
+    <div class="tabs" id="tabs"></div>
+    <div class="stage">
+      <h3 class="svc-title" id="svc-title"></h3>
+      <p class="pain" id="svc-pain"></p>
+      <ol class="flow" id="flow"></ol>
+      <p class="gain" id="svc-gain"></p>
+    </div>
+    <div class="ctrl">
+      <div class="legend">
+        <span><i class="human"></i>人決定</span><span><i class="ai"></i>AI 處理</span><span><i></i>程式自動執行</span>
+      </div>
+      <button class="btn" type="button" id="play">暫停</button>
+    </div>
+  </section>
+
+  <section class="panel" id="career">
+    <h2>資歷</h2>
+    <ol class="map" id="map"></ol>
+    <div class="info"><h3 id="job-title"></h3><p id="job-text"></p></div>
+  </section>
+
+  <section class="panel" id="how">
+    <h2>合作方式</h2>
+    <ol class="how">
+      <li><b>看真實案例</b>請你拿最近一次的實際工作，從頭走一遍給我看。</li>
+      <li><b>分清楚誰做</b>一起決定哪些自動跑、哪些一定要人核准。</li>
+      <li><b>和人工並行</b>新流程先跟原本的做法一起跑，比對結果。</li>
+      <li><b>確認後上線</b>結果一致、你同意了，才正式換過去。</li>
+    </ol>
+  </section>
+
+  <section class="panel" id="contact">
+    <h2>聯絡 Stone</h2>
+    <div class="contact">
+      <a class="btn main" href="mailto:ann.stone.for.work@gmail.com">寄 Email</a>
+      <a class="btn" href="https://t.me/Stone_For_OS" target="_blank" rel="noopener">Telegram @Stone_For_OS</a>
+      <a class="btn" href="https://github.com/Ann-Stone/resume/issues/new" target="_blank" rel="noopener">在 GitHub 留 issue</a>
+      <a class="btn" href="../card/business.html">數位名片</a>
+    </div>
+    <p class="note">GitHub issue 是公開的，公司內部資料請改用 Email 或 Telegram。</p>
+  </section>
+</main>
+
+<footer>© <span id="yr"></span> Stone</footer>
+
+<template id="packet-art"><i></i></template>
+<template id="sprite-art"><i></i></template>
+<script src="app.js"></script>
+</body>
+</html>
