@@ -3,7 +3,9 @@ VERSION:3.0
 N:Stone;;;;
 FN:Stone
 TITLE:AI Application Engineer
+EMAIL;TYPE=INTERNET:ann.stone.for.work@gmail.com
 URL:https://ann-stone.github.io/resume/card/
 X-SOCIALPROFILE;type=linkedin:https://www.linkedin.com/in/ann-stone/
-NOTE:LinkedIn: https://www.linkedin.com/in/ann-stone/
+X-SOCIALPROFILE;type=telegram:https://t.me/Stone_For_OS
+NOTE:Telegram: @Stone_For_OS\nLinkedIn: https://www.linkedin.com/in/ann-stone/
 END:VCARD
